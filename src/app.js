@@ -1,33 +1,33 @@
-(function () {
-  var soundOn = true;
-  var audioContext = null;
-  var particleCanvas = document.getElementById("particleField");
-  var ctx = particleCanvas.getContext("2d");
-  var particles = [];
-  var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(() => {
+  let soundOn = true;
+  let audioContext = null;
+  const particleCanvas = document.getElementById("particleField");
+  const ctx = particleCanvas.getContext("2d");
+  let particles = [];
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function ensureAudio() {
+  const ensureAudio = () => {
     if (!audioContext) {
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
     }
     if (audioContext.state === "suspended") audioContext.resume();
     return audioContext;
-  }
+  };
 
-  function tone(type) {
+  const tone = (type) => {
     if (!soundOn) return;
-    var context = ensureAudio();
-    var osc = context.createOscillator();
-    var gain = context.createGain();
-    var now = context.currentTime;
-    var map = {
+    const context = ensureAudio();
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    const now = context.currentTime;
+    const map = {
       pop: [580, 210, 0.12],
       tick: [920, 680, 0.035],
       stamp: [240, 120, 0.1],
       chime: [660, 990, 0.08],
       swoosh: [1400, 260, 0.075]
     };
-    var config = map[type] || map.pop;
+    const config = map[type] || map.pop;
     osc.type = type === "tick" ? "triangle" : "sine";
     osc.frequency.setValueAtTime(config[0], now);
     osc.frequency.exponentialRampToValueAtTime(config[1], now + 0.12);
@@ -37,20 +37,20 @@
     gain.connect(context.destination);
     osc.start(now);
     osc.stop(now + 0.15);
-  }
+  };
 
-  function resizeCanvas() {
-    var ratio = window.devicePixelRatio || 1;
+  const resizeCanvas = () => {
+    const ratio = window.devicePixelRatio || 1;
     particleCanvas.width = window.innerWidth * ratio;
     particleCanvas.height = window.innerHeight * ratio;
     particleCanvas.style.width = window.innerWidth + "px";
     particleCanvas.style.height = window.innerHeight + "px";
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
+  };
 
-  function createParticles() {
-    var count = Math.min(90, Math.floor(window.innerWidth / 18));
-    particles = Array.from({ length: count }, function () {
+  const createParticles = () => {
+    const count = Math.min(90, Math.floor(window.innerWidth / 18));
+    particles = Array.from({ length: count }, () => {
       return {
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
@@ -60,11 +60,11 @@
         alpha: Math.random() * 0.28 + 0.08
       };
     });
-  }
+  };
 
-  function drawParticles() {
+  const drawParticles = () => {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles.forEach(function (particle) {
+    particles.forEach((particle) => {
       ctx.beginPath();
       ctx.fillStyle = "hsla(" + particle.hue + ", 78%, 72%, " + particle.alpha + ")";
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
@@ -76,83 +76,83 @@
       }
     });
     requestAnimationFrame(drawParticles);
-  }
+  };
 
-  function revealElements() {
-    document.querySelectorAll(".reveal").forEach(function (element, index) {
-      window.setTimeout(function () {
+  const revealElements = () => {
+    document.querySelectorAll(".reveal").forEach((element, index) => {
+      window.setTimeout(() => {
         element.classList.add("is-visible");
       }, 90 + index * 80);
     });
-  }
+  };
 
-  function showToast(text) {
-    var toast = document.getElementById("toast");
+  const showToast = (text) => {
+    const toast = document.getElementById("toast");
     toast.textContent = text;
     toast.classList.add("is-visible");
-    window.setTimeout(function () {
+    window.setTimeout(() => {
       toast.classList.remove("is-visible");
     }, 1400);
-  }
+  };
 
-  function copyTokens() {
-    var code = document.getElementById("tokenCode").textContent;
-    navigator.clipboard.writeText(code).then(function () {
+  const copyTokens = () => {
+    const code = document.getElementById("tokenCode").textContent;
+    navigator.clipboard.writeText(code).then(() => {
       tone("chime");
       showToast("Tokens copied");
-    }).catch(function () {
+    }).catch(() => {
       showToast("Copy unavailable");
     });
-  }
+  };
 
-  function initTilt() {
+  const initTilt = () => {
     if (prefersReducedMotion) return;
-    document.querySelectorAll(".tilt-card").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var rect = card.getBoundingClientRect();
-        var px = (event.clientX - rect.left) / rect.width - 0.5;
-        var py = (event.clientY - rect.top) / rect.height - 0.5;
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - 0.5;
+        const py = (event.clientY - rect.top) / rect.height - 0.5;
         card.style.transform = "rotateX(" + (-py * 4).toFixed(2) + "deg) rotateY(" + (px * 5).toFixed(2) + "deg) translateY(-4px)";
       });
-      card.addEventListener("pointerleave", function () {
+      card.addEventListener("pointerleave", () => {
         card.style.transform = "";
       });
     });
-  }
+  };
 
-  function initPointerAura() {
-    document.addEventListener("pointermove", function (event) {
-      var x = (event.clientX / window.innerWidth - 0.5) * 12;
-      var y = (event.clientY / window.innerHeight - 0.5) * 12;
+  const initPointerAura = () => {
+    document.addEventListener("pointermove", (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 12;
+      const y = (event.clientY / window.innerHeight - 0.5) * 12;
       document.documentElement.style.setProperty("--tilt-x", x + "px");
       document.documentElement.style.setProperty("--tilt-y", y + "px");
     });
-  }
+  };
 
-  document.querySelectorAll("[data-sound]").forEach(function (button) {
-    button.addEventListener("click", function () {
+  document.querySelectorAll("[data-sound]").forEach((button) => {
+    button.addEventListener("click", () => {
       tone(button.dataset.sound);
     });
   });
 
-  document.querySelectorAll(".primary-action, .ghost-action").forEach(function (button) {
-    button.addEventListener("pointerdown", function () {
+  document.querySelectorAll(".primary-action, .ghost-action").forEach((button) => {
+    button.addEventListener("pointerdown", () => {
       button.style.transform = "translate(4px, 5px) scale(0.98)";
       button.style.boxShadow = "3px 4px 0 var(--ink)";
     });
-    button.addEventListener("pointerup", function () {
-      window.setTimeout(function () {
+    button.addEventListener("pointerup", () => {
+      window.setTimeout(() => {
         button.style.transform = "";
         button.style.boxShadow = "";
       }, 120);
     });
-    button.addEventListener("pointerleave", function () {
+    button.addEventListener("pointerleave", () => {
       button.style.transform = "";
       button.style.boxShadow = "";
     });
   });
 
-  document.getElementById("soundToggle").addEventListener("click", function (event) {
+  document.getElementById("soundToggle").addEventListener("click", (event) => {
     soundOn = !soundOn;
     event.currentTarget.classList.toggle("is-muted", !soundOn);
     event.currentTarget.querySelector("span").textContent = soundOn ? "sound" : "muted";
@@ -167,8 +167,8 @@
   revealElements();
   initTilt();
   initPointerAura();
-  window.addEventListener("resize", function () {
+  window.addEventListener("resize", () => {
     resizeCanvas();
     createParticles();
   });
-}());
+})();
