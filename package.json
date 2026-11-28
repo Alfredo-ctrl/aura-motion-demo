@@ -1,10 +1,14 @@
 {
-  "name": "aura-motion-kit",
+  "name": "aura-motion-demo",
   "version": "1.0.0",
+  "description": "Demo de micro-interacciones en una página: partículas, sonidos, tilt y aura del puntero.",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "author": "Alfredo Ramos Olivan",
   "scripts": {
     "check": "node --check src/app.js",
-    "serve": "python -m http.server 5286 --bind 127.0.0.1"
+    "serve": "python -m http.server 5286 --bind 127.0.0.1",
+    "test": "node --test"
   }
 }

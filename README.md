@@ -1,39 +1,34 @@
-<p align="center">
-</p>
+# aura-motion-demo
 
-<p align="center">
-  <img src="https://img.shields.io/badge/DOMAIN-DESIGN%20SYSTEM-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="DOMAIN: DESIGN SYSTEM" />
-  <img src="https://img.shields.io/badge/PRIMITIVES-MICRO-INTERACTIONS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="PRIMITIVES: MICRO-INTERACTIONS" />
-  <img src="https://img.shields.io/badge/A11Y-REDUCED-MOTION%20SAFE-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="A11Y: REDUCED-MOTION SAFE" />
-  <img src="https://img.shields.io/badge/STACK-CSS3%20%2B%20JS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="STACK: CSS3 + JS" />
-</p>
+Este proyecto (antes llamado aura-motion-kit) es solo una página demo donde pruebo varias micro-interacciones. No es un design system ni una librería pensada para instalarse en otros sitios, únicamente una demo en una sola página.
 
----
+## Qué hay en la página
 
-# Aura Motion Kit
+- Partículas flotando de fondo.
+- Sonidos cortos generados con WebAudio.
+- Tarjetas con efecto tilt al mover el puntero sobre ellas.
+- Un aura de color que sigue al puntero.
+- Un bloque con los tokens CSS que uso, que se puede copiar directo desde la página.
 
-Aura Motion Kit is a small front-end style system for soft, expressive, mobile-first interfaces. It packages the visual language into a reusable static demo: pastel gradients, floating labels, glass panels, tactile buttons, ambient canvas particles, sound feedback, and motion-safe microinteractions.
+## Cómo ejecutarlo
 
-## What it includes
-
-- Mobile-first layout with responsive desktop support
-- Pastel aura background system
-- Floating badge layer
-- Pressable buttons with sound and haptic-friendly timing
-- Card reveal and tilt interactions
-- Web Audio sound engine without external files
-- Reduced-motion support
-- Copyable design tokens
-
-## Run
+Para comprobar que todo está bien y arrancar el servidor local, ejecuto:
 
 ```bash
 npm run check
 npm run serve
 ```
 
-Open `http://127.0.0.1:5286`.
+Luego abro `http://127.0.0.1:5286` en el navegador.
 
-## Reuse
+## Tests
 
-The style is also saved at `C:\Freddy_Style_Kit` as a reusable base for future projects.
+Están en `tests/` y se corren con:
+
+```bash
+npm test
+```
+
+## Autor
+
+Alfredo Ramos Olivan
